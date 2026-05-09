@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialApp | Cyberbullying Protection</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 for Popups -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="layout-wrapper">
+        <!-- Top Search Header -->
+        {% if session.get('user') %}
+        <header class="top-header">
+            <div class="header-content">
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-shield-halved"></i> <span>SocialProtect</span>
+                </div>
+                <div class="search-widget">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="user-profile-badge">
+                    <div class="avatar">{{ session.get('user')[0] | upper }}</div>
+                    <div class="user-info">
+                        <span class="user-name">@{{ session.get('user') }}</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        {% endif %}
+
+        <!-- Main Content Area -->
+        <main class="main-content {% if not session.get('user') %}full-width{% endif %}">
+            
+            <!-- Flash Messages -->
+            <div class="flash-messages">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+            </div>
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Bottom Navigation -->
+        {% if session.get('user') %}
+        <nav class="bottom-nav">
+            <ul class="nav-links">
+                <li><a href="{{ url_for('main.feed') }}"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+                <li><a href="{{ url_for('main.compose') }}"><i class="fa-solid fa-pen-fancy"></i> <span>Post</span></a></li>
+                <li><a href="{{ url_for('main.profile', user_id=session.get('user_id')) }}"><i class="fa-regular fa-user"></i> <span>Profile</span></a></li>
+                <li><a href="{{ url_for('auth.signout') }}"><i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Sign Out</span></a></li>
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

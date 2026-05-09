@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="feed-header">
+    <a href="{{ url_for('main.feed') }}" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <h2>Create Post</h2>
+</div>
+
+<div class="compose-page">
+    <div class="compose-header">
+        <div class="compose-avatar">{{ current_user.name[0] | upper }}</div>
+        <div class="compose-user-info">
+            <h3>{{ current_user.name }}</h3>
+            <p>{{ current_user.username }}</p>
+        </div>
+    </div>
+
+    <form id="create-post-form" class="compose-form-page">
+        <textarea id="post-content" name="content" class="compose-textarea" placeholder="What's happening?" required></textarea>
+        <div class="compose-footer">
+            <div class="compose-tools">
+                <i class="fa-regular fa-image"></i>
+                <i class="fa-regular fa-face-smile"></i>
+                <i class="fa-regular fa-calendar"></i>
+            </div>
+            <div class="compose-actions">
+                <a href="{{ url_for('main.feed') }}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary">Post</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

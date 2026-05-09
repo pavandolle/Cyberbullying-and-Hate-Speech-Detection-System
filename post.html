@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="feed-header">
+    <a href="{{ url_for('main.feed') }}" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <h2>Post</h2>
+</div>
+
+<div class="post-detail-card">
+    <div class="post-header detailed-header">
+        <div class="post-avatar">{{ post.name[0] | upper }}</div>
+        <div class="post-author-info">
+            <span class="post-name">{{ post.name }}</span>
+            <span class="post-username">@{{ post.username }}</span>
+        </div>
+    </div>
+    <div class="post-content large-text">
+        {{ post.content }}
+    </div>
+    <div class="post-footer">
+        <span class="post-time-full">{{ post.created_at }}</span>
+    </div>
+    <div class="post-stats">
+        <span><strong>{{ comments|length }}</strong> Replies</span>
+    </div>
+</div>
+
+<div class="compose-box reply-box">
+    <div class="compose-avatar">{{ current_user.name[0] | upper }}</div>
+    <form id="create-comment-form" class="compose-form">
+        <input type="hidden" id="post-id" name="post_id" value="{{ post.id }}">
+        <textarea id="comment-content" name="content" placeholder="Post your reply" required></textarea>
+        <div class="compose-actions">
+            <button type="submit" class="btn btn-primary btn-pill">Reply</button>
+        </div>
+    </form>
+</div>
+
+<div class="comments-feed">
+    {% for comment in comments %}
+    <div class="post-card comment-card">
+        <div class="post-avatar">{{ comment.name[0] | upper }}</div>
+        <div class="post-body">
+            <div class="post-header">
+                <span class="post-name">{{ comment.name }}</span>
+                <span class="post-username">@{{ comment.username }}</span>
+                <span class="post-time">• {{ comment.created_at.split()[0] }}</span>
+            </div>
+            <div class="post-content">
+                {{ comment.content }}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No replies yet. Be the first to reply!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

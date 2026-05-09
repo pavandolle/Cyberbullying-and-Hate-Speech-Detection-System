@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="feed-header">
+    <a href="{{ url_for('main.feed') }}" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <div class="header-info">
+        <h2>{{ profile_user.name }}</h2>
+        <span>{{ posts|length }} posts</span>
+    </div>
+</div>
+
+<div class="profile-hero">
+    <div class="profile-banner"></div>
+    <div class="profile-details">
+        <div class="profile-avatar-large">{{ profile_user.name[0] | upper }}</div>
+        {% if current_user and current_user.id == profile_user.id %}
+            <!-- <button class="btn btn-outline edit-profile-btn">Edit Profile</button> -->
+        {% endif %}
+        <div class="info-block">
+            <h3 class="profile-name">{{ profile_user.name }}</h3>
+            <span class="profile-username">@{{ profile_user.username }}</span>
+        </div>
+        <div class="profile-bio">
+            <i class="fa-regular fa-calendar"></i> Security focused member.
+        </div>
+    </div>
+</div>
+
+<div class="profile-tabs">
+    <div class="tab active">Posts</div>
+    <div class="tab">Replies</div>
+</div>
+
+<div class="posts-feed">
+    {% for post in posts %}
+    <div class="post-card">
+        <div class="post-avatar">{{ profile_user.name[0] | upper }}</div>
+        <div class="post-body">
+            <div class="post-header">
+                <span class="post-name">{{ profile_user.name }}</span>
+                <span class="post-username">@{{ profile_user.username }}</span>
+                <span class="post-time">• {{ post.created_at.split()[0] }}</span>
+            </div>
+            <div class="post-content">
+                {{ post.content }}
+            </div>
+            <div class="post-actions">
+                <a href="{{ url_for('main.post_detail', post_id=post.id) }}" class="action-btn comment-action">
+                    <i class="fa-regular fa-comment"></i>
+                    <span>{{ post.comment_count }}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-wind"></i>
+        <p>@{{ profile_user.username }} hasn't posted anything yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
