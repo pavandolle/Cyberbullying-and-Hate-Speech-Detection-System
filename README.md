@@ -1,6 +1,5 @@
 # Cyberbullying-and-Hate-Speech-Detection-System
-Cyberbullying and Hate Speech Detection System Using DistilBERT
-Cyberbullying and Hate Speech Detection using DistilBERT
+
 📌 Overview
 
 This project presents an AI-based system to detect cyberbullying and hate speech using Natural Language Processing (NLP) and the DistilBERT model. The system classifies text into multiple categories such as safe, religion-based, gender-based, and racism.
